@@ -1,0 +1,72 @@
+{% from 'sections/_elves.html' import elf %}
+<section class="panel" id="education">
+    <h2 class="divider">{{ elf('cheer', 'left') }}<span class="rule" aria-hidden="true"></span><span class="divider-label">education &amp; experience</span><span class="rule rule-end" aria-hidden="true"></span></h2>
+    <h3 class="sub"><span class="sub-text">Education</span></h3>
+    <ul class="edu-list">
+        <li>M.S. in <b>Computer Science</b>, Georgia Institute of Technology <span class="date-pill">Present</span></li>
+        <li>B.S. in <b>Computer Science</b>, <i class="honors">Highest Honors</i>, Georgia Institute of Technology <span class="date-pill">2026</span></li>
+        <li>B.S. in <b>Chemistry</b>, <i class="honors">Highest Honors</i>, Georgia Institute of Technology <span class="date-pill">2026</span></li>
+    </ul>
+
+    <h3 class="sub"><span class="sub-text">Work Experience</span> <button type="button" class="expand-all" data-target="#education">[+] expand all</button></h3>
+    <div class="experience-chain">
+        <div class="experience-item">
+            <div class="company-label">
+                <img class="company-logo" src="{{ url_for('static', filename='gtComputing.jpeg') }}" alt="" onerror="this.remove()">
+                Georgia Tech College of Computing
+            </div>
+            <details class="experience-details">
+                <summary class="role"><strong>Head Teaching Assistant, CS3600: Introduction to AI</strong> <span class="date-pill">August 2026 - Present</span></summary>
+                <ul>
+                    <li>Lead the teaching assistant team for an upper-level AI course of approximately 400 students per semester, delegating responsibilities and managing day-to-day course operations.</li>
+                    <li>Creating programming assignments and autograders, along with rubrics to keep grading consistent across the TA team.</li>
+                </ul>
+            </details>
+            <details class="experience-details">
+                <summary class="role"><strong>Teaching Assistant, CS3600: Introduction to AI</strong> <span class="date-pill">August 2025 - May 2026</span></summary>
+                <ul>
+                    <li>Developed new course material, including programming projects and exam questions on Bayesian networks, decision trees, reinforcement learning, and neural networks.</li>
+                    <li>Held office hours to walk students through algorithms and debug their implementations, and graded assignments and exams.</li>
+                </ul>
+            </details>
+            <details class="experience-details">
+                <summary class="role"><strong>Teaching Assistant, CS2340: Objects &amp; Design</strong> <span class="date-pill">January 2024 - May 2025</span></summary>
+                <ul>
+                    <li>Mentored 30 students each semester across project teams building Android Studio and Django web applications, tracking each team's sprint progress and coaching them on agile development practices.</li>
+                    <li>Wrote Python tools that analyzed Git commit histories to verify each student's individual contributions to their team project.</li>
+                    <li>Onboarded 50+ students onto SQLite, PostgreSQL, and Firebase databases and reinforced object-oriented design best practices through code reviews.</li>
+                </ul>
+            </details>
+        </div>
+
+        <div class="experience-item">
+            <div class="company-label">
+                <img class="company-logo" src="{{ url_for('static', filename='aig.png') }}" alt="" onerror="this.remove()">
+                American International Group
+            </div>
+            <details class="experience-details">
+                <summary class="role"><strong>Technology Intern</strong> <span class="date-pill">June 2025 - August 2025</span></summary>
+                <ul>
+                    <li>Developed RESTful APIs in Java with Spring Boot, documenting endpoints and writing automated API tests with Swagger.</li>
+                    <li>Created reusable TypeScript and Angular front-end components for a property underwriting platform.</li>
+                    <li>Designed a JDBC-backed admin interface that visualizes complex inheritance hierarchies of keys in a relational database, replacing multi-join SQL queries with a faster, clearer workflow.</li>
+                </ul>
+            </details>
+            <details class="experience-details">
+                <summary class="role"><strong>Technology Intern</strong> <span class="date-pill">June 2024 - August 2024</span></summary>
+                <ul>
+                    <li>Automated request intake with Python and BeautifulSoup web scraping, retiring a legacy Visual Basic workflow.</li>
+                    <li>Set up Python pipelines that pulled client backlog data from Azure DevOps (TFS) into weekly Excel metrics reports.</li>
+                    <li>Built a project-management dashboard using Flask, HTML/CSS/JavaScript, and a Tkinter GUI.</li>
+                </ul>
+            </details>
+        </div>
+    </div>
+
+    <h3 class="sub"><span class="sub-text">Technical Stack</span></h3>
+    <ul class="tech-stack">
+        {% for tech in ['Java', 'Python', 'C/C++', 'SQL', 'JavaScript', 'TypeScript', 'HTML/CSS', 'React', 'Node.js', 'Git', 'Docker', 'PyTorch', 'TensorFlow', 'CUDA'] %}
+        <li>{{ tech }}</li>
+        {% endfor %}
+    </ul>
+</section>

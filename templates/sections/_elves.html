@@ -1,0 +1,48 @@
+{#
+  Little ASCII elves that stand on the *~~~~* section dividers.
+  Usage:  {% from 'sections/_elves.html' import elf %}  ...  {{ elf('cheer', 'left') }}
+  Each elf is rows of (art, color mask). Mask letters pick a class per character:
+    p = pom-pom   h = hat     f = face    b = body/arms   d = feet
+    x = prop (book)   c = candy cane   z = snore
+  They are decorative (aria-hidden) and only show with the christmas theme (see style.css).
+#}
+{% macro elf(kind, side='left') -%}
+{%- set ELVES = {
+    'cheer': [
+        ('   *   ', '   p   '),
+        ('  /_\\  ', '  hhh  '),
+        ('\\(^o^)/', 'bfffffb'),
+        ('  [_]  ', '  bbb  '),
+        ('  d b  ', '  d d  '),
+    ],
+    'read': [
+        ('  *  ', '  p  '),
+        (' /_\\ ', ' hhh '),
+        ('(o.o)', 'fffff'),
+        ('/[=]\\', 'bxxxb'),
+        (' d b ', ' d d '),
+    ],
+    'wink': [
+        ('  *  ', '  p  '),
+        (' /_\\ ', ' hhh '),
+        ('(^_~)', 'fffff'),
+        ('/[_]J', 'bbbbc'),
+        (' d b ', ' d d '),
+    ],
+    'sleepy': [
+        ('  *    ', '  p    '),
+        (' /_\\ z ', ' hhh z '),
+        ('(-.-)  ', 'fffff  '),
+        ('/[_]\\  ', 'bbbbb  '),
+        (' d b   ', ' d d   '),
+    ],
+} -%}
+<span class="elf elf-{{ side }} elf-{{ kind }}" aria-hidden="true">
+{%- for art, mask in ELVES[kind] -%}
+{%- for ch in art -%}
+{%- if ch == ' ' %} {% else %}<span class="e-{{ mask[loop.index0] }}">{{ ch }}</span>{% endif -%}
+{%- endfor %}{% if not loop.last %}
+{% endif %}
+{%- endfor -%}
+</span>
+{%- endmacro %}

@@ -1,0 +1,78 @@
+{% from 'sections/_elves.html' import elf %}
+<section class="panel" id="contact">
+    <h2 class="divider">{{ elf('wink', 'left') }}{{ elf('sleepy', 'right') }}<span class="rule" aria-hidden="true"></span><span class="divider-label">get in touch</span><span class="rule rule-end" aria-hidden="true"></span></h2>
+    <p>I'm always happy to talk about research, graduate programs, or potential collaborations. Feel free to reach out!</p>
+
+    <form class="contact-form" id="contact-form">
+        <div class="form-row">
+            <div class="form-field">
+                <label for="name">name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-field">
+                <label for="email">email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+        </div>
+        <div class="form-field">
+            <label for="message">message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+        <!-- Honeypot: hidden from people, filled in by spam bots -->
+        <input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off">
+        <button type="submit" class="btn btn-primary">Send Message</button>
+        <p class="form-status" id="form-status" role="status"></p>
+    </form>
+
+    <p class="muted small">or email me directly at <a href="mailto:sgadde31@gatech.edu">sgadde31@gatech.edu</a></p>
+</section>
+
+<script>
+    // Messages are delivered to sgadde31@gatech.edu through Formspree (https://formspree.io).
+    // Paste the form ID from your Formspree dashboard (the part after /f/ in the endpoint).
+    const FORMSPREE_ID = 'mwlpqoqw';
+
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    const button = form.querySelector('button[type="submit"]');
+
+    function setStatus(text, kind) {
+        status.textContent = text;
+        status.className = 'form-status' + (kind ? ' form-status-' + kind : '');
+    }
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const name = form.elements.name.value.trim();
+        const email = form.elements.email.value.trim();
+        const message = form.elements.message.value.trim();
+
+        if (!FORMSPREE_ID) {
+            // Not configured yet: fall back to the visitor's email client.
+            const subject = encodeURIComponent('Website message from ' + name);
+            const body = encodeURIComponent(message + '\n\n' + name + '\n' + email);
+            window.location.href = 'mailto:sgadde31@gatech.edu?subject=' + subject + '&body=' + body;
+            return;
+        }
+
+        const data = new FormData(form);
+        data.append('_subject', 'Website message from ' + name);
+
+        button.disabled = true;
+        setStatus('Sending...', '');
+        try {
+            const response = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+                method: 'POST',
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            });
+            if (!response.ok) throw new Error('Request failed: ' + response.status);
+            form.reset();
+            setStatus("Thanks! Your message has been sent. I'll get back to you soon.", 'success');
+        } catch (err) {
+            setStatus('Sorry, something went wrong. Please email me directly at sgadde31@gatech.edu.', 'error');
+        } finally {
+            button.disabled = false;
+        }
+    });
+</script>

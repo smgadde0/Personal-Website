@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Keep the site out of search results; people can still visit it from a direct link (e.g. on a CV) -->
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="googlebot" content="noindex, nofollow, noarchive">
+    <title>{% block title %}Sree Gadde{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<!--
+  The theme is picked in app.py (THEME = ...) and arrives here as {% raw %}{{ theme }}{% endraw %}.
+  theme_files.sky lists its background effects (snow, stars + witches, clovers, birds + leaves).
+  data-snow (snowy themes only) sets how much snow falls:
+    "medium" = home page, "light" = default for any other page, "off" = none
+  Override per page with {% raw %}{% block snow %}medium{% endblock %}{% endraw %}
+-->
+<body data-snow="{% block snow %}light{% endblock %}" data-scene="{{ theme }}">
+    {% include 'navbar.html' %}
+
+    <main class="page-content">
+        {% block content %}{% endblock %}
+    </main>
+
+
+    {% for sky in theme_files.sky %}
+    <script src="{{ url_for('static', filename=sky) }}" defer></script>
+    {% endfor %}
+    {% block scripts %}{% endblock %}
+</body>
+</html>

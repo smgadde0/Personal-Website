@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Sree Gadde{% endblock %}
+{% block snow %}medium{% endblock %}
+
+{% block content %}
+<section class="hero" id="top">
+    <div class="hero-text">
+        <!-- ASCII-art name (figlet "standard" font); the art is hidden from screen readers, which read the sr-only text -->
+        <h1 class="ascii-name"><span class="sr-only">Hi! I'm Sree.</span><span class="ascii-art" aria-hidden="true"> _   _ _ _   ___ _             <span class="accent-gold"> ____</span>
+| | | (_) | |_ _( )_ __ ___    <span class="accent-gold">/ ___| _ __ ___  ___</span>
+| |_| | | |  | ||/| '_ ` _ \   <span class="accent-gold">\___ \| '__/ _ \/ _ \</span>
+|  _  | |_|  | |  | | | | | |  <span class="accent-gold"> ___) | | |  __/  __/_</span>
+|_| |_|_(_) |___| |_| |_| |_|  <span class="accent-gold">|____/|_|  \___|\___(_)</span></span></h1>
+        <!-- Tagline in a +--+ ASCII box; the box characters are decorative -->
+        <div class="tagline"><span class="frame" aria-hidden="true">+-------------------------------+</span>
+<span class="frame" aria-hidden="true">| </span>Chemistry + CS @ Georgia Tech<span class="frame" aria-hidden="true"> |</span>
+<span class="frame" aria-hidden="true">+-------------------------------+</span></div>
+        <p>
+            I'm an M.S. Computer Science student at Georgia Tech, where I also earned
+            B.S. degrees in Chemistry and Computer Science. I conduct research in the
+            SimBac research group on <span class="hl">scientific machine learning</span>,
+            <span class="hl">molecular representation learning</span>, and
+            <span class="hl">molecular dynamics</span>.
+        </p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">Get In Touch</a>
+        </div>
+    </div>
+
+    <!-- Filled in by the theme's scene script (tree.js, willow.js, snowman.js, leprechaun.js); theme is set in app.py -->
+    <pre class="ascii-tree" id="ascii-tree" role="img" aria-label="ASCII art Christmas tree"></pre>
+</section>
+
+{% include 'sections/_education.html' %}
+{% include 'sections/_research.html' %}
+{% include 'sections/_contact.html' %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='ascii.js') }}" defer></script>
+<script src="{{ url_for('static', filename=theme_files.scene) }}" defer></script>
+<script src="{{ url_for('static', filename='onepage.js') }}" defer></script>
+{% endblock %}
